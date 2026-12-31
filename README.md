@@ -127,7 +127,7 @@ Grouped by engineering type. Each card is based on the repository's README, code
 | Aspect | Detail |
 | :--- | :--- |
 | **Problem** | Families and project sponsors sending school fees or construction money need evidence that funds reach the intended provider. |
-| **Approach** | A sender uploads a bill or invoice. Gemini Flash reads it, and perceptual hashing (`sharp` dHash) flags re-used photos. Paystack resolves bank account details and handles payouts. PayPal sandbox orders and refunds cover escrow, and an approval step lets the sender release each payment. The frontend is Next.js 14 with Zustand state. The backend is Express with Prisma on PostgreSQL, with idempotency middleware and webhook routes. |
+| **Approach** | A sender uploads a bill or invoice. Gemini Flash reads it, and perceptual hashing (`sharp` dHash) flags re-used photos. Paystack resolves bank account details and handles payouts. PayPal sandbox orders cover escrow, and an approval flow is being built for releasing payments. The current approval handler still uses a fixed payee and amount, so it is not yet a general payment flow. The frontend is Next.js 14 with Zustand state. The backend is Express with Prisma on PostgreSQL, with idempotency middleware and webhook routes. |
 | **Demonstrates** | Payment-flow architecture, third-party API integration, AI-assisted document verification, and full-stack data modelling. |
 | **Status** | Prototype. The live site states its fees are for the prototype. Product requirements, functional requirements and engineering guides are included as Markdown and PDF. |
 
@@ -140,7 +140,7 @@ Grouped by engineering type. Each card is based on the repository's README, code
 | **Problem** | Institutions need secure computer-based testing with role-based access, bulk question import and live invigilation. |
 | **Approach** | A pnpm monorepo with three services. An Express 5 REST API handles JWT authentication, role-based access (Admin, Lecturer, Student), Redis-backed rate limiting with a circuit breaker, and an audit log. A BullMQ worker imports questions from PDF, DOCX and XLSX files, with optional Cloudflare AI extraction. A Socket.IO gateway handles live invigilation. Data lives in PostgreSQL through Prisma. |
 | **Demonstrates** | Service decomposition, queue-based background processing, realtime events, security controls and containerisation. |
-| **Status** | Substantial codebase (50 commits). Docker Compose and Dockerfiles are included, and there is an OpenAPI specification and an architecture document. There is no unit test suite yet, only a smoke-test script. |
+| **Status** | Substantial codebase. Docker Compose and Dockerfiles are included, and there is an OpenAPI specification and an architecture document. There is no unit test suite yet, only a smoke-test script. |
 
 <details>
 <summary><b>Implemented features</b></summary>
@@ -160,7 +160,7 @@ Grouped by engineering type. Each card is based on the repository's README, code
 | Aspect | Detail |
 | :--- | :--- |
 | **Problem** | Learning groups such as study circles and bootcamps need timed quizzes without a full school management system. |
-| **Approach** | A second product built from the LASUSTECH CBT codebase. The Next.js 16 frontend is a PWA with a manifest, a service worker and an offline notice. The backend keeps the same Express, Socket.IO, BullMQ and PostgreSQL architecture. Media is stored in Cloudflare R2 with a local fallback. |
+| **Approach** | A second product that shares the LASUSTECH CBT backend architecture. The Next.js 16 frontend is a PWA with a manifest, a service worker and an offline notice. The backend keeps the same Express, Socket.IO, BullMQ and PostgreSQL architecture. Media is stored in Cloudflare R2 with a local fallback. |
 | **Demonstrates** | Adapting a monorepo into a new product, PWA development, storage abstraction and role-based workflows. |
 | **Status** | Deployed. Includes an R2 storage test. |
 
@@ -190,7 +190,7 @@ Grouped by engineering type. Each card is based on the repository's README, code
 | Repository | What it is | Live demo |
 | :--- | :--- | :--- |
 | [estate-vision](https://github.com/Daniel-Joseph-web/estate-vision) | Earlier iteration of EstateVision | [Demo](https://estate-vision-eight.vercel.app) |
-| [NIFEMI](https://github.com/Daniel-Joseph-web/NIFEMI) | Next.js and Tailwind portfolio website built for another Computer Engineering student | [Demo](https://nifemi-livid.vercel.app/) |
+| [NIFEMI](https://github.com/Daniel-Joseph-web/NIFEMI) | Next.js and Tailwind portfolio website built for another person (Nifemi Osadare) | [Demo](https://nifemi-livid.vercel.app/) |
 
 ---
 
